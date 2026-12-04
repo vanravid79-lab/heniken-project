@@ -1,0 +1,1328 @@
+<!doctype html>
+<html lang="km">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#075b36">
+    <title>Khmer Daily News - Heineken Christmas Tree Underlay</title>
+
+    <link rel="preload" as="image" href="./images/hen1.png">
+    <link rel="preload" as="image" href="./images/hen2.png">
+
+    <style>
+        @font-face {
+            font-family: "Great Vibes";
+            src: url("./fonts/great-vibes-latin-400-normal.woff") format("woff");
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: "Playfair Display";
+            src: url("./fonts/playfair-display-latin-800-normal.woff") format("woff");
+            font-weight: 800;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: "Montserrat";
+            src: url("./fonts/montserrat-latin-700-normal.woff") format("woff");
+            font-weight: 700;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: "Montserrat";
+            src: url("./fonts/montserrat-latin-800-normal.woff") format("woff");
+            font-weight: 800;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: "Noto Sans Khmer";
+            src: url("./fonts/noto-sans-khmer-khmer-700-normal.woff") format("woff");
+            font-weight: 700;
+            font-display: swap;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            min-height: 100%;
+        }
+
+        body {
+            margin: 0;
+            background: #eef1ef;
+            color: #202020;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Demo publisher page */
+        .container {
+            position: relative;
+            z-index: 1;
+            width: min(100%, 800px);
+            margin: 0 auto;
+            background: #fff;
+            box-shadow: 0 0 16px rgba(0, 0, 0, .06);
+        }
+
+        header {
+            padding: 20px 12px;
+            text-align: center;
+            border-bottom: 3px solid #075b36;
+        }
+
+        header h1 {
+            margin: 0;
+            color: #075b36;
+            font-size: 28px;
+        }
+
+        .post h2 {
+            margin: 18px 0 12px;
+            padding: 0 14px;
+            font-size: 24px;
+            line-height: 1.45;
+        }
+
+        .post p {
+            margin: 0 0 16px;
+            padding: 0 14px;
+            color: #333;
+            line-height: 1.85;
+        }
+
+        .date-meta {
+            padding: 14px 14px 0;
+            color: #888;
+            font-size: 14px;
+        }
+
+        .sknteam_image {
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .sknteam_image img {
+            display: block;
+            width: 100%;
+            max-width: 500px;
+            margin: auto;
+        }
+
+        footer {
+            padding: 20px 12px;
+            text-align: center;
+            border-top: 1px solid #ddd;
+            color: #777;
+            font-size: 14px;
+        }
+
+        /* Underlay viewport: fixed creative is clipped by this tall slot */
+        .underlay-slot {
+            position: relative;
+            height: 1000px;
+            margin: 30px 0;
+            clip-path: inset(0);
+            isolation: isolate;
+        }
+
+        .underlay-fixed-content {
+            position: fixed;
+            inset: 0;
+            z-index: 3;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 100vh;
+            height: 100dvh;
+            pointer-events: none;
+            transform: translateZ(0);
+        }
+
+        .ad-banner {
+            --gold: #f5d77b;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            isolation: isolate;
+            pointer-events: auto;
+            color: #fff;
+            font-family: "Montserrat", Arial, sans-serif;
+            background:
+                radial-gradient(ellipse at 50% 39%, rgba(27, 131, 77, .35), transparent 45%),
+                radial-gradient(ellipse at 50% 100%, rgba(0, 0, 0, .62), transparent 62%),
+                radial-gradient(ellipse at 50% 0%, rgba(255, 222, 143, .1), transparent 45%),
+                linear-gradient(160deg, #032d20 0%, #075b36 48%, #021e17 100%);
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        .ad-banner::before {
+            content: "";
+            position: absolute;
+            inset: 12px;
+            z-index: 20;
+            border: 1px solid rgba(255, 231, 161, .22);
+            pointer-events: none;
+        }
+
+        .ad-banner.is-paused *,
+        .ad-banner.is-paused {
+            animation-play-state: paused !important;
+        }
+
+        .ad-label {
+            position: absolute;
+            top: 8px;
+            right: 10px;
+            z-index: 30;
+            padding: 5px 9px;
+            border: 1px solid rgba(255, 255, 255, .16);
+            border-radius: 999px;
+            background: rgba(0, 0, 0, .32);
+            color: #fff;
+            font: 700 10px "Montserrat", Arial, sans-serif;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+        }
+
+        .sound-btn {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            z-index: 30;
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(255, 255, 255, .3);
+            border-radius: 50%;
+            background: rgba(0, 0, 0, .24);
+            color: #fff;
+            font-size: 16px;
+            cursor: pointer;
+            touch-action: manipulation;
+            backdrop-filter: blur(8px);
+            transition: background .2s ease, transform .2s ease;
+        }
+
+        .sound-btn:hover {
+            background: rgba(255, 255, 255, .16);
+            transform: scale(1.05);
+        }
+
+        .sound-btn:focus-visible,
+        .tree-stage:focus-visible,
+        .cta:focus-visible,
+        .replay-btn:focus-visible {
+            outline: 2px solid var(--gold);
+            outline-offset: 4px;
+        }
+
+        .snow-canvas,
+        .fx-canvas,
+        .tree-lights,
+        .tree-glow,
+        .tree-rays {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .snow-canvas {
+            z-index: 15;
+        }
+
+        .fx-canvas {
+            z-index: 18;
+        }
+
+        .tree-glow {
+            z-index: 1;
+            opacity: .75;
+            background:
+                radial-gradient(ellipse at 50% 48%, rgba(255, 226, 143, .2), transparent 42%),
+                radial-gradient(ellipse at 50% 100%, rgba(255, 226, 143, .08), transparent 48%);
+        }
+
+        .tree-rays {
+            z-index: 2;
+            width: min(95vw, 620px);
+            height: min(95vw, 620px);
+            left: 50%;
+            top: 43%;
+            right: auto;
+            bottom: auto;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            opacity: 0;
+            background: repeating-conic-gradient(from 0deg, rgba(255, 231, 157, .28) 0deg 3deg, transparent 3deg 17deg);
+            -webkit-mask-image: radial-gradient(circle, #000 8%, transparent 68%);
+            mask-image: radial-gradient(circle, #000 8%, transparent 68%);
+        }
+
+        .tree-banner.is-complete .tree-rays {
+            opacity: .9;
+            animation: rotateRays 24s linear infinite;
+        }
+
+        .tree-heading {
+            position: relative;
+            z-index: 8;
+            flex: 0 0 auto;
+            width: 100%;
+            padding: max(54px, 7vh) 16px 0;
+            text-align: center;
+            text-shadow: 0 3px 18px rgba(0, 0, 0, .48);
+        }
+
+        .eyebrow {
+            color: var(--gold);
+            font-size: clamp(10px, 2.5vw, 14px);
+            font-weight: 800;
+            letter-spacing: .26em;
+        }
+
+        .tree-heading h2 {
+            margin: 8px 0 0;
+            color: #fff8df;
+            font: 400 clamp(43px, 11vw, 76px)/1.05 "Great Vibes", cursive;
+        }
+
+        .tree-heading p {
+            margin: 9px 0 0;
+            color: rgba(255, 255, 255, .86);
+            font-size: clamp(10px, 2.6vw, 15px);
+            letter-spacing: .08em;
+        }
+
+        .tree-area {
+            position: relative;
+            z-index: 7;
+            flex: 1 1 auto;
+            min-height: 0;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 0 8px;
+        }
+
+        .tree-stage {
+            position: relative;
+            width: min(88vw, 430px);
+            height: min(60vh, 610px);
+            min-height: min(340px, 44vh);
+            max-height: 610px;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+
+        .tree-tier {
+            position: absolute;
+            left: 50%;
+            width: var(--tier-width);
+            height: var(--tier-height);
+            clip-path: polygon(50% 0, 100% 100%, 0 100%);
+            background:
+                linear-gradient(100deg, rgba(255, 255, 255, .16), transparent 38%, rgba(0, 0, 0, .18)),
+                linear-gradient(160deg, #16814b 0%, #086239 55%, #03462f 100%);
+            filter: drop-shadow(0 8px 10px rgba(0, 0, 0, .3));
+            transform: translateX(-50%) scaleY(.04);
+            transform-origin: 50% 100%;
+            opacity: 0;
+        }
+
+        .tree-tier::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            clip-path: inherit;
+            background: repeating-linear-gradient(166deg, transparent 0 16px, rgba(215, 255, 222, .12) 17px 19px, transparent 20px 29px);
+        }
+
+        .tier-1 {
+            top: 7%;
+            --tier-width: 30%;
+            --tier-height: 28%;
+            z-index: 4;
+        }
+
+        .tier-2 {
+            top: 21%;
+            --tier-width: 51%;
+            --tier-height: 32%;
+            z-index: 3;
+        }
+
+        .tier-3 {
+            top: 37%;
+            --tier-width: 72%;
+            --tier-height: 35%;
+            z-index: 2;
+        }
+
+        .tier-4 {
+            top: 53%;
+            --tier-width: 92%;
+            --tier-height: 38%;
+            z-index: 1;
+        }
+
+        .tree-stage.is-playing .tree-tier {
+            animation: growTree .9s cubic-bezier(.22, .61, .36, 1) forwards;
+        }
+
+        .tree-stage.is-playing .tier-2 {
+            animation-delay: .18s;
+        }
+
+        .tree-stage.is-playing .tier-3 {
+            animation-delay: .36s;
+        }
+
+        .tree-stage.is-playing .tier-4 {
+            animation-delay: .54s;
+        }
+
+        .tree-trunk {
+            position: absolute;
+            z-index: 0;
+            left: 50%;
+            bottom: 3%;
+            width: 42px;
+            height: 15%;
+            transform: translateX(-50%) scaleY(0);
+            transform-origin: bottom;
+            border-radius: 3px;
+            background: linear-gradient(90deg, #63351b, #a86a36, #563018);
+        }
+
+        .tree-stage.is-playing .tree-trunk {
+            animation: trunkGrow .7s .55s cubic-bezier(.22, .61, .36, 1) forwards;
+        }
+
+        .garland {
+            position: absolute;
+            z-index: 5;
+            left: 50%;
+            width: 72%;
+            height: 16%;
+            border-bottom: 2px solid rgba(255, 226, 143, .92);
+            border-radius: 0 0 50% 50%;
+            opacity: 0;
+            transform: translateX(-50%) scaleX(.2);
+            filter: drop-shadow(0 0 5px rgba(255, 218, 112, .42));
+        }
+
+        .garland.g1 {
+            top: 29%;
+            width: 38%;
+        }
+
+        .garland.g2 {
+            top: 43%;
+            width: 58%;
+        }
+
+        .garland.g3 {
+            top: 58%;
+            width: 78%;
+        }
+
+        .garland.g4 {
+            top: 73%;
+            width: 98%;
+        }
+
+        .tree-stage.is-playing .garland {
+            animation: garlandIn .8s .9s cubic-bezier(.22, .61, .36, 1) forwards;
+        }
+
+        .tree-stage.is-playing .g2 {
+            animation-delay: 1.05s;
+        }
+
+        .tree-stage.is-playing .g3 {
+            animation-delay: 1.2s;
+        }
+
+        .tree-stage.is-playing .g4 {
+            animation-delay: 1.35s;
+        }
+
+        .garland::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 50%;
+            height: 5px;
+            background: radial-gradient(circle, #fff4c2 0 1.5px, transparent 2px) 0 50% / 18px 5px repeat-x;
+            filter: drop-shadow(0 0 4px #ffe9a1);
+        }
+
+        .ornament {
+            position: absolute;
+            z-index: 9;
+            width: clamp(44px, 11vw, 60px);
+            height: clamp(88px, 21vw, 120px);
+            left: var(--x);
+            top: var(--y);
+            opacity: 0;
+            transform: translate(-50%, -48px) rotate(var(--rot, 0deg)) scale(.9);
+            transform-origin: 50% 0;
+            filter: drop-shadow(0 5px 6px rgba(0, 0, 0, .35));
+            backface-visibility: hidden;
+            will-change: transform, opacity;
+        }
+
+        .ornament::before {
+            content: "";
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            width: 1px;
+            height: 13px;
+            background: linear-gradient(rgba(255, 231, 161, .35), rgba(255, 231, 161, .9));
+            transform: translateX(-50%);
+        }
+
+        .ornament img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .ornament svg {
+            display: block;
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+        }
+
+        .tree-stage.is-playing .ornament {
+            animation: hangOrnament 1.6s cubic-bezier(.22, .61, .36, 1) forwards;
+        }
+
+        .tree-stage.is-playing .o2 {
+            animation-delay: 1.8s;
+        }
+
+        .tree-stage.is-playing .o3 {
+            animation-delay: 2.15s;
+        }
+
+        .tree-stage.is-playing .o4 {
+            animation-delay: 2.5s;
+        }
+
+        .tree-stage.is-playing .o5 {
+            animation-delay: 2.85s;
+        }
+
+        .tree-stage.is-playing .o6 {
+            animation-delay: 3.2s;
+        }
+
+        .tree-stage.is-playing .o1 {
+            animation-delay: 1.45s;
+        }
+
+        .tree-stage.is-complete .ornament {
+            opacity: 1;
+            animation: ornamentSway var(--sway-duration, 6s) ease-in-out infinite;
+        }
+
+        .ornament.o2 {
+            --x: 34%;
+            --y: 34%;
+            --rot: -7deg;
+            --sway-duration: 5.7s;
+        }
+
+        .ornament.o1 {
+            --x: 63%;
+            --y: 28%;
+            --rot: 5deg;
+            --sway-duration: 6.2s;
+        }
+
+        .ornament.o3 {
+            --x: 25%;
+            --y: 51%;
+            --rot: -5deg;
+            --sway-duration: 6.5s;
+        }
+
+        .ornament.o4 {
+            --x: 75%;
+            --y: 48%;
+            --rot: 6deg;
+            --sway-duration: 5.9s;
+        }
+
+        .ornament.o5 {
+            --x: 40%;
+            --y: 66%;
+            --rot: -4deg;
+            --sway-duration: 6.7s;
+        }
+
+        .ornament.o6 {
+            --x: 62%;
+            --y: 70%;
+            --rot: 4deg;
+            --sway-duration: 6.1s;
+        }
+
+        .top-star {
+            position: absolute;
+            z-index: 12;
+            left: 50%;
+            top: 1%;
+            width: 58px;
+            height: 58px;
+            transform: translate(-50%, -120px) scale(.2);
+            opacity: 0;
+            filter: drop-shadow(0 0 12px rgba(255, 220, 95, .95));
+        }
+
+        .top-star svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .tree-stage.is-playing .top-star {
+            animation: starDrop .75s 3.75s cubic-bezier(.2, 1.4, .4, 1) forwards;
+        }
+
+        .tree-stage.is-complete .top-star {
+            animation: starPulse 1.8s ease-in-out infinite;
+        }
+
+        .sleigh {
+            position: absolute;
+            z-index: 6;
+            top: 16%;
+            left: -45%;
+            width: 42%;
+            max-width: 180px;
+            opacity: 0;
+            pointer-events: none;
+            font-size: clamp(35px, 9vw, 52px);
+            white-space: nowrap;
+            text-shadow: 0 4px 8px rgba(0, 0, 0, .4);
+        }
+
+        .tree-stage.is-playing .sleigh {
+            animation: sleighFly 2.4s 4.2s ease-in-out forwards;
+        }
+
+        .tree-bottom {
+            position: relative;
+            z-index: 10;
+            flex: 0 0 auto;
+            width: 100%;
+            min-height: clamp(142px, 22vh, 205px);
+            padding: 12px 16px max(44px, env(safe-area-inset-bottom));
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            text-align: center;
+            background: linear-gradient(180deg, transparent 0%, rgba(0, 31, 20, .58) 24%, rgba(0, 18, 13, .94) 100%);
+        }
+
+        .tap-message,
+        .final-message {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: opacity .35s ease, transform .35s ease;
+        }
+
+        .tap-message {
+            color: #fff;
+            font-size: clamp(13px, 3.8vw, 18px);
+            font-weight: 700;
+            letter-spacing: .02em;
+        }
+
+        .tap-message span {
+            margin-top: 5px;
+            color: var(--gold);
+            font-size: 24px;
+            text-shadow: 0 0 14px rgba(255, 220, 95, .65);
+            animation: tapBounce 1.2s infinite;
+        }
+
+        .final-message {
+            position: absolute;
+            top: 8px;
+            left: 0;
+            right: 0;
+            opacity: 0;
+            transform: translateY(14px);
+            pointer-events: none;
+        }
+
+        .tree-banner.is-complete .tap-message {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+
+        .tree-banner.is-complete .final-message {
+            opacity: 1;
+            transform: none;
+            pointer-events: auto;
+        }
+
+        .final-message h3 {
+            margin: 0;
+            color: var(--gold);
+            font: 800 clamp(19px, 5vw, 29px)/1.2 "Playfair Display", Georgia, serif;
+            text-shadow: 0 3px 9px rgba(0, 0, 0, .5);
+        }
+
+        .final-message p {
+            margin: 4px 0 0;
+            color: #fff;
+            font-size: clamp(12px, 3vw, 16px);
+        }
+
+        .cta {
+            display: inline-block;
+            margin-top: 11px;
+            padding: 12px 25px;
+            border: 1px solid #fff0b8;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #ffe99b, #edc85f);
+            color: #075b36;
+            font-size: clamp(11px, 3vw, 15px);
+            font-weight: 800;
+            letter-spacing: .04em;
+            text-decoration: none;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .6);
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+
+        .cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 9px 24px rgba(0, 0, 0, .4), inset 0 1px 0 rgba(255, 255, 255, .6);
+        }
+
+        .replay-btn {
+            margin-top: 4px;
+            padding: 7px 12px;
+            border: 0;
+            background: transparent;
+            color: rgba(255, 255, 255, .9);
+            font: 700 12px "Montserrat", Arial, sans-serif;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        .responsibility {
+            position: absolute;
+            z-index: 25;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            padding: 9px 14px max(9px, env(safe-area-inset-bottom));
+            border-top: 1px solid rgba(255, 255, 255, .14);
+            background: rgba(0, 0, 0, .46);
+            text-align: center;
+            color: #fff;
+            font-family: "Noto Sans Khmer", Arial, sans-serif;
+            font-size: clamp(10px, 3vw, 15px);
+            font-weight: 700;
+            backdrop-filter: blur(10px);
+        }
+
+        @keyframes growTree {
+            to {
+                opacity: 1;
+                transform: translateX(-50%) scaleY(1);
+            }
+        }
+
+        @keyframes trunkGrow {
+            to {
+                transform: translateX(-50%) scaleY(1);
+            }
+        }
+
+        @keyframes garlandIn {
+            to {
+                opacity: 1;
+                transform: translateX(-50%) scaleX(1);
+            }
+        }
+
+        @keyframes hangOrnament {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, -48px) rotate(0) scale(.96);
+            }
+
+            42% {
+                opacity: 1;
+                transform: translate(-50%, 3px) rotate(calc(var(--rot) - 2deg)) scale(1);
+            }
+
+            62% {
+                transform: translate(-50%, -1px) rotate(calc(var(--rot) + 1.2deg));
+            }
+
+            80% {
+                transform: translate(-50%, 1px) rotate(calc(var(--rot) - .6deg));
+            }
+
+            100% {
+                opacity: 1;
+                transform: translate(-50%, 0) rotate(var(--rot)) scale(1);
+            }
+        }
+
+        @keyframes ornamentSway {
+
+            0%,
+            100% {
+                transform: translate(-50%, 0) rotate(var(--rot));
+            }
+
+            25% {
+                transform: translate(-50%, -1px) rotate(calc(var(--rot) + 1.2deg));
+            }
+
+            50% {
+                transform: translate(-50%, 0) rotate(var(--rot));
+            }
+
+            75% {
+                transform: translate(-50%, -1px) rotate(calc(var(--rot) - 1.2deg));
+            }
+        }
+
+        @keyframes starDrop {
+            to {
+                opacity: 1;
+                transform: translate(-50%, 0) scale(1);
+            }
+        }
+
+        @keyframes starPulse {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: translate(-50%, 0) scale(1);
+            }
+
+            50% {
+                opacity: .8;
+                transform: translate(-50%, 0) scale(1.12);
+            }
+        }
+
+        @keyframes sleighFly {
+            0% {
+                opacity: 0;
+                transform: translateX(0) translateY(10px) rotate(-5deg);
+            }
+
+            15%,
+            75% {
+                opacity: 1;
+            }
+
+            100% {
+                opacity: 0;
+                transform: translateX(390%) translateY(-22px) rotate(2deg);
+            }
+        }
+
+        @keyframes rotateRays {
+            to {
+                transform: translate(-50%, -50%) rotate(360deg);
+            }
+        }
+
+        @keyframes tapBounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(6px);
+            }
+        }
+
+        @media (max-height: 650px) {
+            .tree-heading {
+                padding-top: 40px;
+            }
+
+            .tree-heading h2 {
+                font-size: clamp(34px, 8vw, 56px);
+            }
+
+            .tree-stage {
+                height: 52vh;
+                min-height: 200px;
+            }
+
+            .tree-bottom {
+                min-height: 120px;
+                padding-bottom: 40px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
+            }
+
+            .tree-rays {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="container">
+        <header>
+            <h1>សារព័ត៌មាន Khmer Daily</h1>
+        </header>
+
+        <article class="post">
+            <div class="date-meta">ថ្ងៃព្រហស្បតិ៍ ទី៩ ខែមេសា ឆ្នាំ២០២៦</div>
+            <h2>ត្រៀមរៀបចំព្រឹត្តិការណ៍ "អង្គរសង្ក្រាន្ត" ដ៏ធំសម្បើមនៅខេត្តសៀមរាប ដើម្បីអបអរសាទរបុណ្យចូលឆ្នាំថ្មី</h2>
+            <div class="sknteam_image">
+                <img src="https://sknteam.com/media/ai_cambodia.jpeg" alt="News image">
+            </div>
+            <p><strong>ខេត្តសៀមរាប៖</strong> អាជ្ញាធរខេត្តសៀមរាបបានប្រកាសថា
+                ត្រៀមខ្លួនរួចជាស្រេចក្នុងការរៀបចំព្រឹត្តិការណ៍ "អង្គរសង្ក្រាន្ត" ឆ្នាំ២០២៦ ខាងមុខនេះ។
+                ព្រឹត្តិការណ៍នេះនឹងនាំមកនូវការបង្ហាញវប្បធម៌ខ្មែរដ៏សម្បូរបែប ល្បែងប្រជាប្រិយ
+                និងការប្រគំតន្ត្រីខ្នាតធំដើម្បីទទួលស្វាគមន៍ភ្ញៀវទេសចរជាតិ និងអន្តរជាតិ។</p>
+
+            <!-- HEINEKEN CHRISTMAS TREE UNDERLAY AD -->
+            <div class="underlay-slot">
+                <div class="underlay-fixed-content">
+                    <section class="ad-banner tree-banner" id="adBanner" aria-label="Heineken Christmas advertisement">
+
+                        <button class="sound-btn" id="soundBtn" type="button" aria-label="Toggle music">🔇</button>
+                        <div class="tree-glow"></div>
+                        <div class="tree-rays"></div>
+                        <canvas class="snow-canvas" id="snowCanvas" aria-hidden="true"></canvas>
+                        <canvas class="fx-canvas" id="fxCanvas" aria-hidden="true"></canvas>
+
+                        <div class="tree-heading">
+                            <div class="eyebrow">HEINEKEN CAMBODIA</div>
+                            <h2>Merry Christmas</h2>
+                            <p>Let's light up the season together</p>
+                        </div>
+
+                        <div class="tree-area">
+                            <div class="tree-stage" id="treeStage" role="button" tabindex="0"
+                                aria-label="Tap to light up the Christmas tree">
+                                <div class="tree-tier tier-1"></div>
+                                <div class="tree-tier tier-2"></div>
+                                <div class="tree-tier tier-3"></div>
+                                <div class="tree-tier tier-4"></div>
+                                <div class="tree-trunk"></div>
+                                <div class="garland g1"></div>
+                                <div class="garland g2"></div>
+                                <div class="garland g3"></div>
+                                <div class="garland g4"></div>
+
+                                <!-- Product images are reused as animated tree ornaments. -->
+                                <div class="ornament o1"><img data-fallback="bottle" src="./images/hen1.png"
+                                        alt="Heineken bottle ornament"></div>
+                                <div class="ornament o2"><img data-fallback="can" src="./images/hen2.png"
+                                        alt="Heineken can ornament"></div>
+                                <div class="ornament o3"><img data-fallback="bottle" src="./images/hen1.png"
+                                        alt="Heineken bottle ornament"></div>
+                                <div class="ornament o4"><img data-fallback="can" src="./images/hen2.png"
+                                        alt="Heineken can ornament"></div>
+                                <div class="ornament o5"><img data-fallback="bottle" src="./images/hen1.png"
+                                        alt="Heineken bottle ornament"></div>
+                                <div class="ornament o6"><img data-fallback="can" src="./images/hen2.png"
+                                        alt="Heineken can ornament"></div>
+
+                                <div class="top-star" id="topStar">
+                                    <svg viewBox="0 0 100 100" aria-hidden="true">
+                                        <path d="M50 3 L61 35 L95 35 L68 55 L78 89 L50 69 L22 89 L32 55 L5 35 L39 35 Z"
+                                            fill="#d71920" stroke="#ffe7a1" stroke-width="4" />
+                                        <circle cx="50" cy="50" r="8" fill="#fff2bd" />
+                                    </svg>
+                                </div>
+                                <div class="sleigh" id="sleigh" aria-hidden="true">🦌🦌 🛷</div>
+                            </div>
+                        </div>
+
+                        <div class="tree-bottom">
+                            <div class="tap-message" id="tapMessage">Tap the Christmas tree to light it up
+                                <span>✦</span>
+                            </div>
+                            <div class="final-message">
+                                <h3>&amp; May your Christmas be filled with peace and joy</h3>
+                                <p>Enjoy the season. Celebrate responsibly.</p>
+                                <a class="cta" id="adCta" href="https://www.heineken.com/" target="_blank"
+                                    rel="noopener noreferrer">DISCOVER HEINEKEN</a>
+                                <button class="replay-btn" id="replayBtn" type="button">Replay 🎄</button>
+                            </div>
+                        </div>
+
+                    </section>
+                </div>
+            </div>
+            <!-- / HEINEKEN CHRISTMAS TREE UNDERLAY AD -->
+
+            <p>លោកអភិបាលខេត្តបានបញ្ជាក់ថា ការរៀបចំនៅឆ្នាំនេះនឹងមានភាពខុសប្លែកពីឆ្នាំមុនៗ
+                ដោយមានការបន្ថែមនូវតំបន់កម្សាន្តថ្មីៗ និងការតាំងពិព័រណ៍ផលិតផលក្នុងស្រុកមកពីគ្រប់ខេត្តក្រុង។</p>
+            <p>ទន្ទឹមនឹងនេះដែរ កម្លាំងសមត្ថកិច្ចគ្រប់លំដាប់ថ្នាក់បានត្រៀមលក្ខណៈរួចជាស្រេច ដើម្បីការពារសន្តិសុខ
+                និងសណ្តាប់ធ្នាប់ជូនបងប្អូនប្រជាពលរដ្ឋ។</p>
+            <div class="sknteam_image">
+                <img src="https://sknteam.com/media/ai_cambodia.jpeg" alt="Footer image">
+            </div>
+        </article>
+        <footer>រក្សាសិទ្ធិគ្រប់យ៉ាង &copy; 2026 Khmer Daily News</footer>
+    </main>
+
+    <audio id="bgMusic" src="./music/atlasaudio-merry-christmas-617590.mp3" loop preload="none"></audio>
+
+    <script>
+        (() => {
+            "use strict";
+
+            /* ================= CAMPAIGN SETTINGS ================= */
+            const CONFIG = {
+                clickUrl: "https://www.facebook.com/public/Heineken-Cambodia/",
+                autoPlay: true,             // true = play when ad enters view; false = wait for tap
+                musicVolume: 0.35,
+                snowCount: 160,
+                confettiCount: 95,
+                bottleImg: "./images/hen1.png",
+                canImg: "./images/hen2.png"
+            };
+            /* ===================================================== */
+
+            const banner = document.getElementById("adBanner");
+            const slot = banner.closest(".underlay-slot");
+            const treeStage = document.getElementById("treeStage");
+            const replayBtn = document.getElementById("replayBtn");
+            const soundBtn = document.getElementById("soundBtn");
+            const music = document.getElementById("bgMusic");
+            const cta = document.getElementById("adCta");
+            const snowCanvas = document.getElementById("snowCanvas");
+            const fxCanvas = document.getElementById("fxCanvas");
+            const sleigh = document.getElementById("sleigh");
+            const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            const rand = (min, max) => min + Math.random() * (max - min);
+            const timers = [];
+            let visible = false;
+            let started = false;
+            let completed = false;
+            let busy = false;
+            let musicOn = false;
+            let snowRAF = 0;
+            let fxRAF = 0;
+            let lastSnowTime = 0;
+            let lastFxTime = 0;
+            let snow = [];
+            let particles = [];
+
+            cta.href = CONFIG.clickUrl;
+            music.volume = CONFIG.musicVolume;
+
+            function setTimer(fn, delay) {
+                const id = window.setTimeout(fn, delay);
+                timers.push(id);
+                return id;
+            }
+            function clearTimers() {
+                while (timers.length) window.clearTimeout(timers.pop());
+            }
+
+            /* Replace missing optional PNG assets with clean inline bottle/can illustrations. */
+            function svgFallback(type) {
+                if (type === "bottle") {
+                    return `<svg viewBox="0 0 80 180" role="img" aria-label="Green beer bottle">
+            <path d="M31 5h18v25l8 13v112q0 15-15 15H38q-15 0-15-15V43l8-13z" fill="#08753d" stroke="#d8c18a" stroke-width="3"/>
+            <path d="M31 5h18v12H31z" fill="#c8a84d"/><path d="M25 78h30v48H25z" fill="#f4f0df" stroke="#d8c18a" stroke-width="2"/>
+            <text x="40" y="96" text-anchor="middle" font-size="7" font-weight="bold" fill="#08753d">HEINEKEN</text>
+            <text x="40" y="108" text-anchor="middle" font-size="7" fill="#08753d">★</text>
+            <path d="M29 47h22" stroke="#8ec49c" stroke-width="3" opacity=".7"/>
+          </svg>`;
+                }
+                return `<svg viewBox="0 0 80 180" role="img" aria-label="Green beer can">
+          <rect x="20" y="15" width="40" height="150" rx="7" fill="#08753d" stroke="#d8c18a" stroke-width="3"/>
+          <rect x="22" y="12" width="36" height="8" rx="3" fill="#c8c8c8"/>
+          <rect x="22" y="72" width="36" height="52" fill="#f4f0df"/>
+          <text x="40" y="91" text-anchor="middle" font-size="7" font-weight="bold" fill="#08753d">HEINEKEN</text>
+          <text x="40" y="108" text-anchor="middle" font-size="13" fill="#d71920">★</text>
+          <path d="M27 27h26" stroke="#9bc9a9" stroke-width="3" opacity=".7"/>
+        </svg>`;
+            }
+
+            document.querySelectorAll(".ornament img").forEach((img) => {
+                const kind = img.dataset.fallback;
+                const path = kind === "bottle" ? CONFIG.bottleImg : CONFIG.canImg;
+                img.src = path;
+                img.addEventListener("error", () => {
+                    const wrapper = img.parentElement;
+                    wrapper.innerHTML = svgFallback(kind);
+                }, { once: true });
+            });
+
+            function resizeCanvas(canvas, ctx) {
+                const rect = banner.getBoundingClientRect();
+                const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+                canvas.width = Math.max(1, Math.round(rect.width * dpr));
+                canvas.height = Math.max(1, Math.round(rect.height * dpr));
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                return { width: rect.width, height: rect.height };
+            }
+            const snowCtx = snowCanvas.getContext("2d");
+            const fxCtx = fxCanvas.getContext("2d");
+            let width = 0, height = 0;
+
+            function resizeAll() {
+                const size = resizeCanvas(snowCanvas, snowCtx);
+                resizeCanvas(fxCanvas, fxCtx);
+                width = size.width;
+                height = size.height;
+                if (!snow.length) {
+                    snow = Array.from({ length: CONFIG.snowCount }, () => ({
+                        x: Math.random() * width, y: Math.random() * height,
+                        r: rand(1, 3), speed: rand(18, 48), drift: rand(5, 18),
+                        phase: rand(0, Math.PI * 2), alpha: rand(.35, .9)
+                    }));
+                }
+            }
+
+            function snowLoop(now) {
+                snowRAF = 0;
+                if (!visible || reducedMotion) return;
+                const dt = Math.min(.04, (now - (lastSnowTime || now)) / 1000);
+                lastSnowTime = now;
+                snowCtx.clearRect(0, 0, width, height);
+                for (const flake of snow) {
+                    flake.y += flake.speed * dt;
+                    flake.x += Math.sin(now / 1100 + flake.phase) * flake.drift * dt;
+                    if (flake.y > height + 5) { flake.y = -5; flake.x = Math.random() * width; }
+                    snowCtx.globalAlpha = flake.alpha;
+                    snowCtx.fillStyle = "#fff";
+                    snowCtx.beginPath();
+                    snowCtx.arc(flake.x, flake.y, flake.r, 0, Math.PI * 2);
+                    snowCtx.fill();
+                }
+                snowCtx.globalAlpha = 1;
+                snowRAF = requestAnimationFrame(snowLoop);
+            }
+            function startSnow() {
+                if (!visible || reducedMotion || snowRAF) return;
+                lastSnowTime = 0;
+                snowRAF = requestAnimationFrame(snowLoop);
+            }
+            function stopSnow() {
+                if (snowRAF) cancelAnimationFrame(snowRAF);
+                snowRAF = 0;
+            }
+
+            function addConfetti(x, y, count) {
+                if (reducedMotion) return;
+                const colors = ["#f5d77b", "#ffffff", "#d71920", "#a9dfbd", "#e8c76a"];
+                for (let i = 0; i < count; i++) {
+                    const angle = rand(-Math.PI * .9, -Math.PI * .1);
+                    const speed = rand(100, 330);
+                    particles.push({
+                        x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
+                        gravity: 420, rotation: rand(0, 6.28), spin: rand(-8, 8),
+                        w: rand(3, 7), h: rand(6, 12), age: 0, life: rand(1.4, 2.5),
+                        color: colors[i % colors.length]
+                    });
+                }
+                if (!fxRAF && visible) {
+                    lastFxTime = 0;
+                    fxRAF = requestAnimationFrame(fxLoop);
+                }
+            }
+            function fxLoop(now) {
+                fxRAF = 0;
+                if (!visible) return;
+                const dt = Math.min(.04, (now - (lastFxTime || now)) / 1000);
+                lastFxTime = now;
+                fxCtx.clearRect(0, 0, width, height);
+                for (let i = particles.length - 1; i >= 0; i--) {
+                    const p = particles[i];
+                    p.age += dt;
+                    if (p.age >= p.life) { particles.splice(i, 1); continue; }
+                    p.vy += p.gravity * dt;
+                    p.x += p.vx * dt;
+                    p.y += p.vy * dt;
+                    p.rotation += p.spin * dt;
+                    fxCtx.save();
+                    fxCtx.globalAlpha = Math.max(0, 1 - p.age / p.life);
+                    fxCtx.translate(p.x, p.y);
+                    fxCtx.rotate(p.rotation);
+                    fxCtx.fillStyle = p.color;
+                    fxCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                    fxCtx.restore();
+                }
+                if (particles.length) fxRAF = requestAnimationFrame(fxLoop);
+                else fxCtx.clearRect(0, 0, width, height);
+            }
+            function stopEffects() {
+                if (fxRAF) cancelAnimationFrame(fxRAF);
+                fxRAF = 0;
+                particles = [];
+                fxCtx.clearRect(0, 0, width, height);
+            }
+
+            function playSequence() {
+                if (busy) return;
+                busy = true;
+                completed = false;
+                clearTimers();
+                stopEffects();
+                banner.classList.remove("is-complete");
+                treeStage.classList.remove("is-playing", "is-complete");
+                // Force a style refresh so the CSS entrance sequence can replay.
+                void treeStage.offsetWidth;
+                treeStage.classList.add("is-playing");
+
+                const stageRect = treeStage.getBoundingClientRect();
+                const bannerRect = banner.getBoundingClientRect();
+                const cx = stageRect.left - bannerRect.left + stageRect.width / 2;
+                const cy = stageRect.top - bannerRect.top + stageRect.height * .35;
+
+                setTimer(() => addConfetti(cx, cy, CONFIG.confettiCount), reducedMotion ? 50 : 3900);
+                setTimer(() => {
+                    treeStage.classList.add("is-complete");
+                    banner.classList.add("is-complete");
+                    completed = true;
+                    busy = false;
+                }, reducedMotion ? 100 : 6800);
+            }
+
+            function startMusic() {
+                music.play().then(() => {
+                    musicOn = true;
+                    soundBtn.textContent = "🔊";
+                }).catch(() => {
+                    musicOn = false;
+                    soundBtn.textContent = "🔇";
+                });
+            }
+            function toggleMusic() {
+                if (music.paused) startMusic();
+                else {
+                    music.pause();
+                    musicOn = false;
+                    soundBtn.textContent = "🔇";
+                }
+            }
+            soundBtn.addEventListener("click", (event) => {
+                event.stopPropagation();
+                toggleMusic();
+            });
+
+            function startOrReplay() {
+                if (!started) started = true;
+                if (!busy) playSequence();
+            }
+            treeStage.addEventListener("click", () => {
+                startOrReplay();
+                if (music.paused) startMusic();
+            });
+            treeStage.addEventListener("keydown", (event) => {
+                if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    startOrReplay();
+                    if (music.paused) startMusic();
+                }
+            });
+            replayBtn.addEventListener("click", (event) => {
+                event.stopPropagation();
+                startOrReplay();
+            });
+
+            function setVisible(nextVisible) {
+                visible = nextVisible;
+                banner.classList.toggle("is-paused", !visible);
+                if (visible) {
+                    startSnow();
+                    if (particles.length && !fxRAF) fxRAF = requestAnimationFrame(fxLoop);
+                } else {
+                    stopSnow();
+                    if (fxRAF) cancelAnimationFrame(fxRAF);
+                    fxRAF = 0;
+                    if (musicOn) {
+                        music.pause();
+                        musicOn = false;
+                        soundBtn.textContent = "🔇";
+                    }
+                }
+            }
+
+            resizeAll();
+            if ("ResizeObserver" in window) {
+                new ResizeObserver(resizeAll).observe(banner);
+            } else {
+                window.addEventListener("resize", resizeAll, { passive: true });
+            }
+
+            if ("IntersectionObserver" in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    const entry = entries[0];
+                    setVisible(entry.isIntersecting);
+                    if (entry.isIntersecting && CONFIG.autoPlay && !started) {
+                        started = true;
+                        playSequence();
+                    }
+                }, { threshold: 0.05 });
+                observer.observe(slot);
+            } else {
+                setVisible(true);
+                if (CONFIG.autoPlay) {
+                    started = true;
+                    playSequence();
+                }
+            }
+
+            // If autoPlay is disabled, the user can tap the tree to start.
+            if (!CONFIG.autoPlay) setVisible(true);
+            window.addEventListener("pagehide", () => {
+                clearTimers();
+                stopSnow();
+                stopEffects();
+                music.pause();
+            });
+        })();
+    </script>
+</body>
+
+</html>
